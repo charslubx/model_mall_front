@@ -10,73 +10,20 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
 import { Badge } from "@/components/ui/badge"
-
-// 模拟数据
-const product = {
-  id: "1",
-  name: "简约纯棉T恤",
-  description: "采用优质纯棉面料，柔软舒适，透气性好，简约百搭设计，适合日常休闲穿着。",
-  price: 99.0,
-  rating: 4.5,
-  reviews: 128,
-  seller: {
-    id: "1",
-    name: "时尚优选",
-    avatar: "/placeholder.svg?text=时尚",
-  },
-  images: [
-    "/placeholder.svg?text=白色T恤正面",
-    "/placeholder.svg?text=白色T恤背面",
-    "/placeholder.svg?text=白色T恤细节",
-    "/placeholder.svg?text=模特展示",
-  ],
-  features: ["100%纯棉面料", "圆领设计", "简约百搭", "多色可选", "四季可穿"],
-  tags: ["新品", "热卖", "舒适", "休闲", "基础款", "日常", "简约"],
-  specifications: {
-    material: "100%纯棉",
-    size: "S, M, L, XL, XXL",
-    color: "白色、黑色、灰色、蓝色",
-    care: "30°C机洗，不可漂白，不可烘干",
-  },
-  colors: [
-    { name: "白色", value: "white", bg: "bg-white", border: "border-gray-200" },
-    { name: "黑色", value: "black", bg: "bg-black", border: "" },
-    { name: "灰色", value: "gray", bg: "bg-gray-400", border: "" },
-    { name: "蓝色", value: "blue", bg: "bg-blue-500", border: "" },
-  ],
-  sizes: ["S", "M", "L", "XL", "XXL"],
-  relatedProducts: [
-    {
-      id: 3,
-      name: "轻薄防晒衬衫",
-      price: 129.0,
-      image: "/placeholder.svg?text=白色衬衫",
-    },
-    {
-      id: 5,
-      name: "休闲连帽卫衣",
-      price: 189.0,
-      image: "/placeholder.svg?text=灰色卫衣",
-    },
-    {
-      id: 9,
-      name: "条纹POLO衫",
-      price: 119.0,
-      image: "/placeholder.svg?text=条纹POLO",
-    },
-  ],
-}
+import { products } from "@/lib/mockData"
 
 export default function ProductDetailPage({ params }: { params: { id: string } }) {
+  const productId = Number(params.id)
+  const product = products.find((p) => p.id === productId) ?? products[0]
+
+  const relatedProducts = product.relatedIds
+    .map((rid) => products.find((p) => p.id === rid))
+    .filter(Boolean) as typeof products
+
   const [currentImage, setCurrentImage] = useState(0)
   const [selectedColor, setSelectedColor] = useState(product.colors[0].value)
-  const [selectedSize, setSelectedSize] = useState(product.sizes[1])
+  const [selectedSize, setSelectedSize] = useState(product.sizes[1] ?? product.sizes[0])
   const [quantity, setQuantity] = useState(1)
-
-  // 在实际应用中，这里应该使用 params.id 从 API 获取商品数据
-  // 为了演示，我们仍然使用硬编码的数据
-  const productId = params.id
-  console.log(`获取商品数据，ID: ${productId}`)
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
@@ -231,7 +178,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
                       +
                     </Button>
                   </div>
-                  <span className="text-3xl font-bold text-[#0cb1d8]">¥{product.price.toFixed(2)}</span>
+                  <span className="text-3xl font-bold text-[#0cb1d8]">¥{product.priceNum.toFixed(2)}</span>
                 </div>
 
                 {/* 操作按钮 */}
@@ -362,7 +309,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
-                  {product.relatedProducts.map((item) => (
+                  {relatedProducts.map((item) => (
                     <div
                       key={item.id}
                       className="bg-white rounded-lg border border-gray-100 overflow-hidden hover:shadow-md transition-all duration-300 ease-in-out"
@@ -383,7 +330,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
                             {item.name}
                           </h3>
                           <div className="flex items-center justify-between mt-1">
-                            <span className="text-sm font-bold text-[#0cb1d8]">¥{item.price.toFixed(2)}</span>
+                            <span className="text-sm font-bold text-[#0cb1d8]">¥{item.priceNum.toFixed(2)}</span>
                             <Button
                               size="icon"
                               variant="ghost"

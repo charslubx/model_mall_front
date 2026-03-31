@@ -38,6 +38,7 @@ import {
 import { Switch } from "@/components/ui/switch"
 import { Label } from "@/components/ui/label"
 import { LineChart } from "@/components/ui/line-chart"
+import { mockUsers as users } from "@/lib/mockData"
 
 // 模拟系统数据
 const systemData = {
@@ -48,60 +49,6 @@ const systemData = {
   totalRevenue: 1256789.45,
   totalProducts: 8754,
 }
-
-// 模拟用户数据
-const users = [
-  {
-    id: "u1",
-    name: "张三",
-    email: "zhangsan@example.com",
-    type: "客户",
-    status: "正常",
-    registerDate: "2023-01-15",
-    lastLogin: "2023-05-17 14:30",
-    avatar: "/placeholder.svg?text=张三",
-  },
-  {
-    id: "u2",
-    name: "李四",
-    email: "lisi@example.com",
-    type: "客户",
-    status: "正常",
-    registerDate: "2023-02-20",
-    lastLogin: "2023-05-16 09:45",
-    avatar: "/placeholder.svg?text=李四",
-  },
-  {
-    id: "u3",
-    name: "王五",
-    email: "wangwu@example.com",
-    type: "客户",
-    status: "禁用",
-    registerDate: "2023-03-10",
-    lastLogin: "2023-04-25 16:20",
-    avatar: "/placeholder.svg?text=王五",
-  },
-  {
-    id: "m1",
-    name: "时尚优选",
-    email: "fashion@example.com",
-    type: "商户",
-    status: "正常",
-    registerDate: "2022-12-05",
-    lastLogin: "2023-05-17 10:15",
-    avatar: "/placeholder.svg?text=时尚",
-  },
-  {
-    id: "m2",
-    name: "潮流服饰",
-    email: "trendy@example.com",
-    type: "商户",
-    status: "正常",
-    registerDate: "2023-01-08",
-    lastLogin: "2023-05-16 11:30",
-    avatar: "/placeholder.svg?text=潮流",
-  },
-]
 
 // 模拟标签数据
 const tagAnalytics = {

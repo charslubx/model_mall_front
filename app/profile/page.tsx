@@ -11,30 +11,7 @@ import { Label } from "@/components/ui/label"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-
-const orders = [
-  {
-    id: "1234",
-    date: "2023-06-01",
-    total: 49.98,
-    status: "已送达",
-    image: "/placeholder.svg?height=50&width=50&text=科幻",
-  },
-  {
-    id: "5678",
-    date: "2023-06-15",
-    total: 29.99,
-    status: "处理中",
-    image: "/placeholder.svg?height=50&width=50&text=奇幻",
-  },
-  {
-    id: "9012",
-    date: "2023-06-30",
-    total: 79.97,
-    status: "已发货",
-    image: "/placeholder.svg?height=50&width=50&text=车辆",
-  },
-]
+import { profileOrders as orders } from "@/lib/mockData"
 
 export default function ProfilePage() {
   const [name, setName] = useState("张三")

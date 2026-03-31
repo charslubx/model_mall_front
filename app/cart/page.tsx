@@ -5,36 +5,7 @@ import Link from "next/link"
 import { ArrowLeft, Minus, Plus, Trash2, ShoppingCart } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-
-const initialCartItems = [
-  {
-    id: 1,
-    name: "简约纯棉T恤",
-    price: 99.0,
-    quantity: 2,
-    color: "白色",
-    size: "M",
-    image: "/placeholder.svg?text=白色T恤",
-  },
-  {
-    id: 2,
-    name: "高腰阔腿牛仔裤",
-    price: 159.0,
-    quantity: 1,
-    color: "蓝色",
-    size: "L",
-    image: "/placeholder.svg?text=牛仔裤",
-  },
-  {
-    id: 5,
-    name: "休闲连帽卫衣",
-    price: 189.0,
-    quantity: 1,
-    color: "灰色",
-    size: "XL",
-    image: "/placeholder.svg?text=连帽卫衣",
-  },
-]
+import { cartItems as initialCartItems } from "@/lib/mockData"
 
 export default function CartPage() {
   const [items, setItems] = useState(initialCartItems)

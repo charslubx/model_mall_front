@@ -3,24 +3,7 @@
 import { useState, useEffect } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
-
-const slides = [
-  {
-    image: "/placeholder.svg?text=夏季新品系列",
-    title: "夏季新品上市",
-    description: "轻薄透气，舒适一夏",
-  },
-  {
-    image: "/placeholder.svg?text=限时折扣5折起",
-    title: "限时折扣",
-    description: "精选服饰，低至5折",
-  },
-  {
-    image: "/placeholder.svg?text=AI智能搭配推荐",
-    title: "智能搭配推荐",
-    description: "AI算法，为您量身定制完美搭配",
-  },
-]
+import { carouselSlides as slides } from "@/lib/mockData"
 
 export function Carousel() {
   const [currentSlide, setCurrentSlide] = useState(0)

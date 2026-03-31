@@ -1,82 +1,30 @@
 "use client"
 
+import { useState } from "react"
 import { Search, ShoppingCart, User, Filter } from "lucide-react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Carousel } from "@/components/carousel"
+import { products as allProducts } from "@/lib/mockData"
 
 const categories = ["全部", "上衣", "裤装", "裙装", "外套", "鞋履", "配饰"]
 
-const products = [
-  {
-    id: 1,
-    name: "简约纯棉T恤",
-    category: "上衣",
-    price: "¥99.00",
-    seller: { id: 1, name: "时尚优选" },
-    image: "/placeholder.svg?text=简约白色T恤",
-  },
-  {
-    id: 2,
-    name: "高腰阔腿牛仔裤",
-    category: "裤装",
-    price: "¥159.00",
-    seller: { id: 2, name: "潮流服饰" },
-    image: "/placeholder.svg?text=蓝色阔腿牛仔裤",
-  },
-  {
-    id: 3,
-    name: "轻薄防晒衬衫",
-    category: "上衣",
-    price: "¥129.00",
-    seller: { id: 1, name: "时尚优选" },
-    image: "/placeholder.svg?text=白色亚麻衬衫",
-  },
-  {
-    id: 4,
-    name: "百褶半身裙",
-    category: "裙装",
-    price: "¥149.00",
-    seller: { id: 3, name: "优雅风尚" },
-    image: "/placeholder.svg?text=黑色百褶裙",
-  },
-  {
-    id: 5,
-    name: "休闲连帽卫衣",
-    category: "外套",
-    price: "¥189.00",
-    seller: { id: 2, name: "潮流服饰" },
-    image: "/placeholder.svg?text=灰色连帽卫衣",
-  },
-  {
-    id: 6,
-    name: "真皮小白鞋",
-    category: "鞋履",
-    price: "¥299.00",
-    seller: { id: 3, name: "优雅风尚" },
-    image: "/placeholder.svg?text=白色真皮小白鞋",
-  },
-  {
-    id: 7,
-    name: "羊绒围巾",
-    category: "配饰",
-    price: "¥199.00",
-    seller: { id: 1, name: "时尚优选" },
-    image: "/placeholder.svg?text=红色羊绒围巾",
-  },
-  {
-    id: 8,
-    name: "轻便羽绒服",
-    category: "外套",
-    price: "¥399.00",
-    seller: { id: 2, name: "潮流服饰" },
-    image: "/placeholder.svg?text=黑色轻薄羽绒服",
-  },
-]
-
 export default function ClothingMarketplace() {
+  const [activeCategory, setActiveCategory] = useState("全部")
+  const [sortBy, setSortBy] = useState("")
+
+  const filtered = allProducts
+    .filter((p) => activeCategory === "全部" || p.category === activeCategory)
+    .sort((a, b) => {
+      if (sortBy === "price-asc") return a.priceNum - b.priceNum
+      if (sortBy === "price-desc") return b.priceNum - a.priceNum
+      if (sortBy === "name-asc") return a.name.localeCompare(b.name)
+      if (sortBy === "name-desc") return b.name.localeCompare(a.name)
+      return 0
+    })
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
       <header className="bg-white shadow-md">
@@ -131,7 +79,12 @@ export default function ClothingMarketplace() {
               <Button
                 key={category}
                 variant="outline"
-                className="border-2 border-[#0cb1d8] text-[#0cb1d8] hover:bg-[#0cb1d8] hover:text-white transition-all duration-300 ease-in-out transform hover:scale-105"
+                onClick={() => setActiveCategory(category)}
+                className={`border-2 border-[#0cb1d8] transition-all duration-300 ease-in-out transform hover:scale-105 ${
+                  activeCategory === category
+                    ? "bg-[#0cb1d8] text-white"
+                    : "text-[#0cb1d8] hover:bg-[#0cb1d8] hover:text-white"
+                }`}
               >
                 {category}
               </Button>
@@ -139,7 +92,7 @@ export default function ClothingMarketplace() {
           </div>
           <div className="flex items-center space-x-2">
             <Filter className="h-5 w-5 text-[#0cb1d8]" />
-            <Select>
+            <Select value={sortBy} onValueChange={setSortBy}>
               <SelectTrigger className="w-[180px] border-2 border-[#0cb1d8] text-[#0cb1d8] focus:ring-[#0cb1d8] transition-all duration-300 ease-in-out">
                 <SelectValue placeholder="排序方式" />
               </SelectTrigger>
@@ -154,7 +107,7 @@ export default function ClothingMarketplace() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {products.map((product) => (
+          {filtered.map((product) => (
             <div
               key={product.id}
               className="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 transition-all duration-300 ease-in-out"

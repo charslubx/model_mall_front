@@ -43,157 +43,29 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination"
 import { LineChart } from "@/components/ui/line-chart"
+import { merchantProducts as products, merchantOrders as orders, salesChartData } from "@/lib/mockData"
 
 // 模拟商户数据
 const merchantData = {
   id: "m123",
   name: "时尚优选",
-  avatar: "/placeholder.svg?text=时尚",
+  avatar: `https://api.dicebear.com/7.x/identicon/svg?seed=fashion`,
   productsCount: 128,
   salesCount: 1024,
   revenue: 98765.43,
 }
 
-// 模拟商品数据
-const products = [
-  {
-    id: "p1",
-    name: "简约纯棉T恤",
-    category: "上衣",
-    price: 99.0,
-    stock: 120,
-    status: "在售",
-    image: "/placeholder.svg?text=白色T恤",
-    tags: ["新品", "热卖", "舒适", "休闲", "基础款"],
-  },
-  {
-    id: "p2",
-    name: "高腰阔腿牛仔裤",
-    category: "裤装",
-    price: 159.0,
-    stock: 85,
-    status: "在售",
-    image: "/placeholder.svg?text=牛仔裤",
-    tags: ["热卖", "时尚", "百搭", "修身"],
-  },
-  {
-    id: "p3",
-    name: "轻薄防晒衬衫",
-    category: "上衣",
-    price: 129.0,
-    stock: 64,
-    status: "在售",
-    image: "/placeholder.svg?text=衬衫",
-    tags: ["夏季", "防晒", "轻薄", "透气"],
-  },
-  {
-    id: "p4",
-    name: "百褶半身裙",
-    category: "裙装",
-    price: 149.0,
-    stock: 42,
-    status: "在售",
-    image: "/placeholder.svg?text=半身裙",
-    tags: ["优雅", "百搭", "时尚", "女神"],
-  },
-  {
-    id: "p5",
-    name: "休闲连帽卫衣",
-    category: "外套",
-    price: 189.0,
-    stock: 0,
-    status: "缺货",
-    image: "/placeholder.svg?text=卫衣",
-    tags: ["舒适", "休闲", "保暖", "青春"],
-  },
-]
-
-// 模拟订单数据
-const orders = [
-  {
-    id: "ORD20230001",
-    customer: {
-      name: "张三",
-      avatar: "/placeholder.svg?text=张三",
-    },
-    date: "2023-05-15 14:30",
-    status: "已完成",
-    total: 258.0,
-    items: [
-      { id: "p1", name: "简约纯棉T恤", quantity: 2, price: 99.0 },
-      { id: "p3", name: "轻薄防晒衬衫", quantity: 1, price: 129.0 },
-    ],
-    payment: "支付宝",
-    address: "北京市朝阳区某某街道1号",
-  },
-  {
-    id: "ORD20230002",
-    customer: {
-      name: "李四",
-      avatar: "/placeholder.svg?text=李四",
-    },
-    date: "2023-05-16 09:45",
-    status: "已发货",
-    total: 159.0,
-    items: [{ id: "p2", name: "高腰阔腿牛仔裤", quantity: 1, price: 159.0 }],
-    payment: "微信支付",
-    address: "上海市浦东新区某某路2号",
-  },
-  {
-    id: "ORD20230003",
-    customer: {
-      name: "王五",
-      avatar: "/placeholder.svg?text=王五",
-    },
-    date: "2023-05-16 16:20",
-    status: "待发货",
-    total: 149.0,
-    items: [{ id: "p4", name: "百褶半身裙", quantity: 1, price: 149.0 }],
-    payment: "银联",
-    address: "广州市天河区某某大道3号",
-  },
-  {
-    id: "ORD20230004",
-    customer: {
-      name: "赵六",
-      avatar: "/placeholder.svg?text=赵六",
-    },
-    date: "2023-05-17 11:05",
-    status: "待付款",
-    total: 297.0,
-    items: [{ id: "p1", name: "简约纯棉T恤", quantity: 3, price: 99.0 }],
-    payment: "待支付",
-    address: "深圳市南山区某某街4号",
-  },
-  {
-    id: "ORD20230005",
-    customer: {
-      name: "钱七",
-      avatar: "/placeholder.svg?text=钱七",
-    },
-    date: "2023-05-17 15:40",
-    status: "已取消",
-    total: 189.0,
-    items: [{ id: "p5", name: "休闲连帽卫衣", quantity: 1, price: 189.0 }],
-    payment: "已退款",
-    address: "成都市武侯区某某路5号",
-  },
-]
-
 // 模拟分类数据
 const categories = ["上衣", "裤装", "裙装", "外套", "鞋履", "配饰"]
 
-// 模拟销售数据
+// 销售图表数据（来自 mockData，转换格式）
+const salesChartFormatted = salesChartData.map((item) => ({
+  label: item.date,
+  value: item.sales,
+}))
+
+// 分类销售及热销商品统计
 const salesData = {
-  daily: [
-    { date: "05-11", sales: 1200 },
-    { date: "05-12", sales: 1800 },
-    { date: "05-13", sales: 1500 },
-    { date: "05-14", sales: 2200 },
-    { date: "05-15", sales: 2500 },
-    { date: "05-16", sales: 2100 },
-    { date: "05-17", sales: 2800 },
-  ],
   categorySales: [
     { category: "上衣", sales: 42, percentage: 35 },
     { category: "裤装", sales: 28, percentage: 23 },
@@ -207,15 +79,9 @@ const salesData = {
     { id: "p2", name: "高腰阔腿牛仔裤", sales: 85, revenue: 13515 },
     { id: "p3", name: "轻薄防晒衬衫", sales: 64, revenue: 8256 },
     { id: "p4", name: "百褶半身裙", sales: 42, revenue: 6258 },
-    { id: "p5", name: "休闲连帽卫衣", sales: 38, revenue: 7182 },
+    { id: "p13", name: "运动瑜伽裤", sales: 38, revenue: 4902 },
   ],
 }
-
-// 将数据转换为LineChart组件所需的格式
-const salesChartData = salesData.daily.map((item) => ({
-  label: item.date,
-  value: item.sales,
-}))
 
 export default function MerchantDashboard() {
   const [activeTab, setActiveTab] = useState("products")
@@ -1161,7 +1027,7 @@ export default function MerchantDashboard() {
                 </CardHeader>
                 <CardContent>
                   <div className="h-80">
-                    <LineChart data={salesChartData} height={320} title="销售额" yAxisLabel="销售额" color="#0cb1d8" />
+                    <LineChart data={salesChartFormatted} height={320} title="销售额" yAxisLabel="销售额" color="#0cb1d8" />
                   </div>
                 </CardContent>
               </Card>
